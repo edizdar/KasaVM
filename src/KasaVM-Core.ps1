@@ -532,7 +532,7 @@ function Optimize-KasaVMSettings {
             Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setproperty', 'machinefolder', $machinesDir) | Out-Null
             $didChange = $true
         }
-        if ($xmlRaw -notmatch 'name="GUI/MaxGuestResolution"\s+value="any"') {
+        if ($xmlRaw -notmatch 'name="GUI/MaxGuestResolution"') {
             Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setextradata', 'global', 'GUI/MaxGuestResolution', 'any') | Out-Null
             $didChange = $true
         }
