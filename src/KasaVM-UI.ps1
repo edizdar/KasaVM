@@ -173,23 +173,24 @@ $scriptDir = Split-Path -Path $MyInvocation.MyCommand.Path -Parent
               <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                 <TextBlock Text="Canlı Çözünürlük:" VerticalAlignment="Center" Foreground="#94A3B8" Margin="0,0,8,0"/>
                 <ComboBox x:Name="CmbLiveRes" Width="150" Margin="0,0,8,0">
+                  <ComboBoxItem Content="1600x920" IsSelected="True"/>
+                  <ComboBoxItem Content="1400x920"/>
+                  <ComboBoxItem Content="1152x864"/>
+                  <ComboBoxItem Content="1536x864"/>
+                  <ComboBoxItem Content="1920x920"/>
+                  <ComboBoxItem Content="1536x920"/>
                   <ComboBoxItem Content="1280x864"/>
                   <ComboBoxItem Content="1366x768"/>
                   <ComboBoxItem Content="1368x768"/>
                   <ComboBoxItem Content="1400x864"/>
                   <ComboBoxItem Content="1400x900"/>
-                  <ComboBoxItem Content="1400x920"/>
                   <ComboBoxItem Content="1440x864"/>
                   <ComboBoxItem Content="1440x900"/>
                   <ComboBoxItem Content="1440x920"/>
-                  <ComboBoxItem Content="1536x864"/>
                   <ComboBoxItem Content="1536x900"/>
-                  <ComboBoxItem Content="1536x920"/>
                   <ComboBoxItem Content="1600x864"/>
                   <ComboBoxItem Content="1600x900"/>
-                  <ComboBoxItem Content="1600x920" IsSelected="True"/>
                   <ComboBoxItem Content="1680x920"/>
-                  <ComboBoxItem Content="1920x920"/>
                   <ComboBoxItem Content="1920x1080"/>
                 </ComboBox>
                 <Button x:Name="BtnApplyLiveRes" Content="🖥️ Çözünürlüğü Uygula" Background="#334155" Foreground="#F8FAFC"/>
