@@ -451,8 +451,41 @@ function Initialize-VirtualMachine {
     Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('sharedfolder', 'add', 'KasaVM', '--name', 'KasaPaylasim', '--hostpath', $sharedDir, '--automount') | Out-Null
     Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setextradata', 'global', 'GUI/MaxGuestResolution', 'any') | Out-Null
     Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setextradata', 'KasaVM', 'GUI/AutoresizeGuest', 'true') | Out-Null
+    Set-KasaVMCustomVideoModes -VBoxManageExe $vbm -VBoxFileRaw '' | Out-Null
 
     return $true
+}
+
+function Set-KasaVMCustomVideoModes {
+    param(
+        [Parameter(Mandatory = $true)][string]$VBoxManageExe,
+        [string]$VBoxFileRaw = ''
+    )
+    $modes = @(
+        '1366x768x32',
+        '1368x768x32',
+        '1440x900x32',
+        '1536x864x32',
+        '1600x900x32',
+        '1680x1050x32',
+        '1280x960x32',
+        '1440x960x32',
+        '1600x960x32',
+        '1920x1080x32'
+    )
+    $changed = $false
+    for ($i = 0; $i -lt $modes.Count; $i++) {
+        $key = "CustomVideoMode$($i + 1)"
+        $val = $modes[$i]
+        $pattern = 'name="' + [regex]::Escape($key) + '"\s+value="' + [regex]::Escape($val) + '"'
+        if (-not $VBoxFileRaw -or ($VBoxFileRaw -notmatch $pattern)) {
+            try {
+                Invoke-VBoxManage -VBoxManageExe $VBoxManageExe -Arguments @('setextradata', 'KasaVM', $key, $val) | Out-Null
+                $changed = $true
+            } catch {}
+        }
+    }
+    return $changed
 }
 
 function Optimize-KasaVMSettings {
@@ -516,6 +549,9 @@ function Optimize-KasaVMSettings {
                 $vboxFileRaw = [System.IO.File]::ReadAllText($vboxFile, [System.Text.Encoding]::UTF8)
                 if ($vboxFileRaw -notmatch 'name="GUI/AutoresizeGuest"\s+value="true"') {
                     Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setextradata', 'KasaVM', 'GUI/AutoresizeGuest', 'true') | Out-Null
+                    $didChange = $true
+                }
+                if (Set-KasaVMCustomVideoModes -VBoxManageExe $vbm -VBoxFileRaw $vboxFileRaw) {
                     $didChange = $true
                 }
             }
