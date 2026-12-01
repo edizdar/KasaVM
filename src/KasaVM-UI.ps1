@@ -281,6 +281,22 @@ $scriptDir = Split-Path -Path $MyInvocation.MyCommand.Path -Parent
           </Border>
         </StackPanel>
       </TabItem>
+
+      <!-- Tab 4: About -->
+      <TabItem Header="ℹ️ Hakkında">
+        <StackPanel Margin="10">
+          <Border Background="#0B1324" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="10" Padding="18">
+            <StackPanel>
+              <TextBlock Text="🔐 KasaVM v1.0.0" FontSize="18" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+              <TextBlock Text="Tek VeraCrypt (AES-256 + SHA-512) dinamik şifreli dosyası içinde çalışan, ana sistemde iz bırakmayan taşınabilir Windows 11 Sanal Bilgisayar başlatıcısı." TextWrapping="Wrap" FontSize="13" Foreground="#CBD5E1" Margin="0,0,0,14"/>
+              <TextBlock Text="Geliştirici: Erol Dizdar" FontSize="13.5" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,4"/>
+              <TextBlock Text="Web: https://www.eroldizdar.tr" FontSize="13.5" Foreground="#6EE7B7" Margin="0,0,0,4"/>
+              <TextBlock Text="GitHub: https://github.com/edizdar/KasaVM" FontSize="13" Foreground="#94A3B8" Margin="0,0,0,10"/>
+              <TextBlock Text="Lisans: MIT License" FontSize="12" Foreground="#64748B"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </TabItem>
     </TabControl>
 
     <!-- Status Bar -->

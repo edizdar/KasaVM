@@ -84,5 +84,10 @@ cd KasaVM
 - **Resize existing vault:** `.\Kasa-Boyut-Buyut.bat`
 - **Build Windows installer:** Compile `installer\KasaVM-Setup.iss` with Inno Setup 6.
 
+## Hakkında / About
+- **Geliştirici / Developer:** Erol Dizdar
+- **Web:** [https://www.eroldizdar.tr](https://www.eroldizdar.tr)
+- **GitHub:** [https://github.com/edizdar/KasaVM](https://github.com/edizdar/KasaVM)
+
 ## License
 Distributed under the [MIT License](LICENSE).
