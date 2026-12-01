@@ -472,6 +472,7 @@ function Set-KasaVMCustomVideoModes {
         '1280x960x32',
         '1440x960x32',
         '1600x960x32',
+        '1920x920x32',
         '1920x1080x32'
     )
     $changed = $false
