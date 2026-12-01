@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KasaVM — Kullanım Rehberi</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --surface-2: #111c33;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #0e2239 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static !important; }
+    }
+    aside {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover {
+      background: var(--accent-soft);
+      color: #ecfdf5;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0b2938 100%);
+      border: 1px solid #1e3a5f;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #f8fafc;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: #bfdbfe;
+    }
+    p { margin: 8px 0; color: #cbd5e1; }
+    ul, ol { margin: 8px 0 8px 20px; padding: 0; color: #cbd5e1; }
+    li { margin-bottom: 6px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card strong {
+      display: block;
+      color: #f8fafc;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      background: #020617;
+      border: 1px solid #334155;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      color: #f8fafc;
+    }
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #7dd3fc;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: #334155; }
+    .alert {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+    }
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .alert-ok {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: #94a3b8; font-weight: 600; }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12.5px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">🔒 KasaVM Rehberi</div>
+      <div class="brand-sub">VeraCrypt AES-256 + VirtualBox</div>
+      <nav>
+        <a href="#nedir">1. KasaVM Nedir?</a>
+        <a href="#kurulum">2. Kurulum &amp; Motorlar</a>
+        <a href="#olusturma">3. Yeni KasaVM Oluşturma</a>
+        <a href="#ekran-hiz">4. Ekran, RAM/CPU &amp; Hız</a>
+        <a href="#tasima">5. Başka Bilgisayarda Kullanım</a>
+        <a href="#gizlilik">6. Hayalet Mod &amp; İmha</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <div class="badge">Tam Çevrimdışı Rehber • v1.0</div>
+        <h1>KasaVM — Şifreli Gerçek Sanal Bilgisayar</h1>
+        <p>Tek bir şifreli dosya (<code>kasa.hc</code>) içinde ana bilgisayardan %100 bağımsız, gerçek masaüstü Yandex Disk ve tüm Windows programlarını çalıştıran iz bırakmayan sanal bilgisayar başlatıcısı.</p>
+      </div>
+
+      <section id="nedir">
+        <h2>1. KasaVM Nedir?</h2>
+        <p>KasaVM, belirlediğiniz klasörde (örneğin <code>E:\KasaVM\kasa.hc</code>) dinamik bir <strong>VeraCrypt AES-256 + SHA-512</strong> şifreli disk oluşturur ve içine gerçek bir <strong>Windows 11 Sanal Makinesi (Oracle VirtualBox)</strong> kurar.</p>
+        <div class="cards">
+          <div class="card">
+            <strong>Tek Şifreli Dosya</strong>
+            <span>Windows 11, Yandex Disk, Chrome ve tüm dosyalarınız <code>kasa.hc</code> içinde durur.</span>
+          </div>
+          <div class="card">
+            <strong>Ana Sistemden Bağımsız</strong>
+            <span>İçindeki Yandex Disk, ana bilgisayardaki Yandex hesabınızdan tamamen ayrı çalışır.</span>
+          </div>
+          <div class="card">
+            <strong>Sıfır Açık İz</strong>
+            <span><code>C:</code> diskinde VirtualBox VM kaydı bırakmaz; kapatınca sürücü sökülür.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="kurulum">
+        <h2>2. Kurulum &amp; Otomatik Motor Yükleme</h2>
+        <ol>
+          <li><strong>KasaVM-Kurulum.exe</strong> dosyasını çalıştırın.</li>
+          <li>Kurulum sihirbazında <strong>"Eksik motorları (VeraCrypt ve VirtualBox) otomatik kur"</strong> kutucuğu işaretliyken ilerleyin; eksik bileşenler otomatik yüklenir.</li>
+          <li>Kurulum sonrası Masaüstündeki <strong>KasaVM</strong> kısayolundan veya Başlat Menüsü altından açabilirsiniz.</li>
+        </ol>
+      </section>
+
+      <section id="olusturma">
+        <h2>3. Yeni Şifreli KasaVM Oluşturma (İlk Sefer)</h2>
+        <ol>
+          <li><strong>Yeni Şifreli KasaVM Oluştur</strong> sekmesine geçin.</li>
+          <li>Depolama klasörü (ör. <code>E:\KasaVM</code>), Maks. Dinamik Disk Boyutu (varsayılan <code>250 GB</code> — <code>200 GB</code> sanal <code>C:</code> + <code>50 GB</code> paylaşımlı alan), RAM, CPU ve Windows 11 kurulum <code>.iso</code> dosyanızı seçin.</li>
+          <li>En az 6 karakterli güçlü bir Ana Parola belirleyip <strong>Şifreli Konteyner &amp; Windows 11 VM Oluştur</strong> butonuna tıklayın.</li>
+          <li><strong>KasaVM'i Aç &amp; Başlat</strong> sekmesine geçip parolanızla başlatarak Windows 11 kurulumunu tamamlayın.</li>
+        </ol>
+        <div class="alert alert-ok">
+          <strong>Dinamik Disk Avantajı ve Tavan Sınırı:</strong> Varsayılan <code>250 GB</code> (veya <code>500 GB</code>) seçseniz bile ana diskinizde başlangıçta yalnızca birkaç MB yer kaplar; içine veri ekledikçe büyür. Ancak seçilen üst tavan sonradan otomatik artmadığı için en başta <code>250 GB</code> veya üzeri seçmeniz önerilir. Mevcut bir kasayı veri kaybetmeden büyütmek için <code>Kasa-Boyut-Buyut.bat</code> aracını kullanabilirsiniz.
+        </div>
+      </section>
+
+      <section id="ekran-hiz">
+        <h2>4. Ekran Çözünürlüğü, RAM/CPU ve Hız İpuçları</h2>
+        <h3>Tam Ekran &amp; Çözünürlük (1 Kez Kurulur)</h3>
+        <ol>
+          <li>Sanal Windows açıldığında KasaVM penceresindeki <strong>💿 Tam Ekran/Pano Sürücüsü Tak</strong> butonuna tıklayın.</li>
+          <li>Sanal Windows içinde <strong>Bu Bilgisayar → CD Sürücüsü → <code>VBoxWindowsAdditions.exe</code></strong> dosyasını kurun.</li>
+          <li>Kurulum bitince sanal Windows'u <strong>Başlat → Kapat</strong> ile kapatıp KasaVM'den tekrar açın.</li>
+        </ol>
+        <table>
+          <tr><th>Kısayol</th><th>İşlev</th></tr>
+          <tr><td><kbd>Sağ Ctrl</kbd> + <kbd>F</kbd></td><td>Tam Ekran moduna geç / çık</td></tr>
+          <tr><td><kbd>Sağ Ctrl</kbd> + <kbd>G</kbd></td><td>Pencere büyüdükçe çözünürlüğü otomatik uyarla</td></tr>
+        </table>
+
+        <h3>Açılışta RAM, CPU ve Ağ Modu Seçimi</h3>
+        <p><strong>KasaVM'i Aç &amp; Başlat</strong> sekmesinden <strong>Mevcut Ayarı Koru</strong> seçili bırakabilir veya her açılışta <strong>4–16 GB RAM</strong>, <strong>2–8 CPU</strong> ve ağ modu (<strong>Yerel Ağ &amp; TV Yayını (Köprü)</strong> veya <strong>İzole Ağ (NAT)</strong>) seçebilirsiniz. Değişiklikler, sanal Windows tamamen kapatılıp (<kbd>Başlat → Kapat</kbd>) açıldığında otomatik uygulanır.</p>
+
+        <h3>Yüksek Hız İpucu (VT-x)</h3>
+        <p>Ana bilgisayar BIOS'unda sanallaştırma (Intel VT-x / AMD-V) açık olmalıdır. Windows 11 ana sistemde Hyper-V/VBS yüzünden yavaş çalışma (NEM) görülürse yönetici komut satırında aşağıdaki komutu çalıştırıp bilgisayarı yeniden başlatın:</p>
+        <div class="code-row">
+          <code id="cmd-hv-off">bcdedit /set hypervisorlaunchtype off</code>
+          <button class="copy-btn" onclick="copyText('cmd-hv-off', this)">Kopyala</button>
+        </div>
+        <div class="code-row">
+          <code id="cmd-hv-on">bcdedit /set hypervisorlaunchtype auto</code>
+          <button class="copy-btn" onclick="copyText('cmd-hv-on', this)">Geri Aç</button>
+        </div>
+      </section>
+
+      <section id="tasima">
+        <h2>5. Başka Bilgisayarda Kullanım (Taşıma Rehberi)</h2>
+        <table>
+          <tr><th>Senaryo</th><th>Yanınıza Alacaklarınız</th><th>Sonuç</th></tr>
+          <tr>
+            <td><strong>Sıfırdan yeni kurulum</strong></td>
+            <td>Yalnızca <code>KasaVM-Kurulum.exe</code></td>
+            <td>Yeni bilgisayarda boş ve temiz bir şifreli sanal bilgisayar oluşturursunuz.</td>
+          </tr>
+          <tr>
+            <td><strong>Mevcut Windows &amp; dosyalarınızla taşıma</strong></td>
+            <td><code>KasaVM-Kurulum.exe</code> + <code>E:\KasaVM\kasa.hc</code></td>
+            <td>Kurduğunuz Windows 11, Yandex Disk ve tüm dosyalarınız kaldığı yerden açılır.</td>
+          </tr>
+        </table>
+        <div class="alert alert-warn">
+          <strong>Taşımadan Önce Kritik Kural:</strong> Sanal Windows'u <em>"Durumu Kaydet"</em> ile değil, normal <strong>Başlat → Kapat (Bilgisayarı Kapat)</strong> diyerek tamamen kapatın. Kaydedilmiş RAM durumu farklı işlemcili bilgisayarda açılmaz. Yeni bilgisayarda sürücü harfi (<code>V:</code>, <code>W:</code> vb.) değişse bile KasaVM tüm yolları otomatik uyarlar.
+        </div>
+      </section>
+
+      <section id="gizlilik">
+        <h2>6. Hayalet Mod &amp; Kalıcı İmha (Crypto-Shred)</h2>
+        <ul>
+          <li><strong>👻 Hayalet Mod:</strong> Başkasının bilgisayarında kasa yolunuzun kaydedilmemesi için açılış ekranında işaretleyin.</li>
+          <li><strong>🧹 Başlatıcı İzlerini Temizle:</strong> <code>%APPDATA%\KasaVM-Launcher</code> kayıtlarını parçalar.</li>
+        </ul>
+        <div class="alert alert-danger">
+          <strong>🔥 Kalıcı İmha (Crypto-Shred):</strong> <strong>İmha &amp; İz Temizliği</strong> sekmesinden çalıştırıldığında <code>kasa.hc</code> dosyasının birincil ve yedek şifre başlıklarını kriptografik rastgele baytlarla kalıcı olarak ezer ve dosyayı siler. Veri kurtarma yazılımlarıyla bile geri getirilemez.
+        </div>
+      </section>
+
+      <footer>KasaVM • Çevrimdışı Kullanım Kılavuzu</footer>
+    </main>
+  </div>
+  <script>
+    function copyText(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.textContent);
+      }
+      var old = btn.textContent;
+      btn.textContent = 'Kopyalandı!';
+      setTimeout(function () { btn.textContent = old; }, 1400);
+    }
+  </script>
+</body>
+</html>
