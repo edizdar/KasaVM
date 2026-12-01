@@ -466,6 +466,7 @@ function Set-KasaVMCustomVideoModes {
         '1368x768x32',
         '1440x900x32',
         '1536x864x32',
+        '1600x864x32',
         '1600x900x32',
         '1680x1050x32',
         '1280x960x32',
