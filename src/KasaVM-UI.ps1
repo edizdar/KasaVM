@@ -170,6 +170,30 @@ $scriptDir = Split-Path -Path $MyInvocation.MyCommand.Path -Parent
                 <Button x:Name="BtnInsertGA" Content="💿 Tam Ekran/Pano Sürücüsü Tak" Margin="0,0,8,6"/>
                 <Button x:Name="BtnForceLock" Content="🔒 Zorla Kapat &amp; Diski Sök" Background="#7F1D1D" Foreground="#FCA5A5" Margin="0,0,0,6"/>
               </WrapPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <TextBlock Text="Canlı Çözünürlük:" VerticalAlignment="Center" Foreground="#94A3B8" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbLiveRes" Width="150" Margin="0,0,8,0">
+                  <ComboBoxItem Content="1280x864"/>
+                  <ComboBoxItem Content="1366x768"/>
+                  <ComboBoxItem Content="1368x768"/>
+                  <ComboBoxItem Content="1400x864"/>
+                  <ComboBoxItem Content="1400x900"/>
+                  <ComboBoxItem Content="1400x920"/>
+                  <ComboBoxItem Content="1440x864"/>
+                  <ComboBoxItem Content="1440x900"/>
+                  <ComboBoxItem Content="1440x920"/>
+                  <ComboBoxItem Content="1536x864"/>
+                  <ComboBoxItem Content="1536x900"/>
+                  <ComboBoxItem Content="1536x920"/>
+                  <ComboBoxItem Content="1600x864"/>
+                  <ComboBoxItem Content="1600x900"/>
+                  <ComboBoxItem Content="1600x920" IsSelected="True"/>
+                  <ComboBoxItem Content="1680x920"/>
+                  <ComboBoxItem Content="1920x920"/>
+                  <ComboBoxItem Content="1920x1080"/>
+                </ComboBox>
+                <Button x:Name="BtnApplyLiveRes" Content="🖥️ Çözünürlüğü Uygula" Background="#334155" Foreground="#F8FAFC"/>
+              </StackPanel>
             </StackPanel>
           </Border>
         </StackPanel>
@@ -643,6 +667,20 @@ $ctrl.BtnInsertGA.Add_Click({
         $ctrl.TxtStatus.Text = 'Guest Additions CD''si takıldı. Sanal Windows içindeki CD sürücüsünden VBoxWindowsAdditions.exe''yi çalıştırın.'
     } catch {
         [System.Windows.MessageBox]::Show($_.Exception.Message, 'Hata', 'OK', 'Error') | Out-Null
+    }
+})
+
+$ctrl.BtnApplyLiveRes.Add_Click({
+    if (-not $script:ActiveDrive) { return }
+    $sel = ($ctrl.CmbLiveRes.SelectedItem.Content -as [string])
+    if ($sel -match '^(\d+)x(\d+)$') {
+        $w = [int]$Matches[1]; $h = [int]$Matches[2]
+        try {
+            Set-KasaVMLiveResolution -DriveLetter $script:ActiveDrive -Width $w -Height $h | Out-Null
+            $ctrl.TxtStatus.Text = "Ekran çözünürlüğü canlı olarak ${w}x${h} yapıldı."
+        } catch {
+            [System.Windows.MessageBox]::Show($_.Exception.Message, 'Çözünürlük Hatası', 'OK', 'Error') | Out-Null
+        }
     }
 })
 

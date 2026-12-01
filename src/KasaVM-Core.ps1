@@ -462,22 +462,22 @@ function Set-KasaVMCustomVideoModes {
         [string]$VBoxFileRaw = ''
     )
     $modes = @(
+        '1280x864x32',
         '1366x768x32',
         '1368x768x32',
+        '1400x864x32',
         '1400x900x32',
         '1400x920x32',
+        '1440x864x32',
         '1440x900x32',
-        '1440x960x32',
+        '1440x920x32',
         '1536x864x32',
+        '1536x900x32',
+        '1536x920x32',
         '1600x864x32',
         '1600x900x32',
         '1600x920x32',
-        '1600x960x32',
-        '1680x1050x32',
-        '1920x920x32',
-        '1920x1000x32',
-        '2560x1080x32',
-        '2560x1440x32'
+        '1920x920x32'
     )
     $changed = $false
     for ($i = 0; $i -lt $modes.Count; $i++) {
@@ -659,6 +659,22 @@ function Optimize-KasaVMSettings {
     if ($didChange) {
         Start-Sleep -Milliseconds 450
     }
+}
+
+function Set-KasaVMLiveResolution {
+    param(
+        [Parameter(Mandatory = $true)][string]$DriveLetter,
+        [Parameter(Mandatory = $true)][int]$Width,
+        [Parameter(Mandatory = $true)][int]$Height
+    )
+    $paths = Get-KasaVMPaths
+    if (-not $paths.VBoxManageExe) { throw 'VBoxManage.exe bulunamadı.' }
+    $letter = $DriveLetter.Substring(0, 1).ToUpper()
+    $env:VBOX_USER_HOME = "$($letter):\vbox-home"
+    $vbm = $paths.VBoxManageExe
+    Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('setextradata', 'KasaVM', 'GUI/LastGuestSizeHint', "$Width,$Height") | Out-Null
+    Invoke-VBoxManage -VBoxManageExe $vbm -Arguments @('controlvm', 'KasaVM', 'setvideomodehint', "$Width", "$Height", '32') | Out-Null
+    return $true
 }
 
 function Invoke-KasaVMCommand {
